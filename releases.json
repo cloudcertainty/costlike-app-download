@@ -620,6 +620,108 @@
      "state": "uploaded"
     }
    ]
+  },
+  {
+   "id": 501572083,
+   "tag_name": "v0.7.0",
+   "name": "CostLike v0.7.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-10-02T19:24:32Z",
+   "body": "## Downloads\n\n| platform | file |\n|---|---|\n| Windows (Intel/AMD) | `CostLike-*-x64-setup.exe`, or `*-x64-portable.exe` to run without installing |\n| Windows (ARM) | `CostLike-*-arm64-setup.exe`, or `*-arm64-portable.exe` |\n| macOS (Apple Silicon) | `CostLike-*-arm64.dmg` |\n| macOS (Intel) | `CostLike-*-x64.dmg` |\n| Linux (x86-64) | `CostLike-*-x86_64.AppImage`, or `*-amd64.deb` |\n| Linux (ARM64) | `CostLike-*-arm64.AppImage`, or `*-arm64.deb` |\n\nPick the architecture your machine actually has — these are separate builds rather\nthan universal binaries, because the app compiles its main process to CPU-specific\nbytecode.\n\nNot built in this run: **none**\n\nThe **portable** Windows build cannot host the MCP server: it unpacks to a new\ntemporary folder each launch, so the Claude Desktop paths go stale.\n\nOn Linux, storing cloud credentials needs a secret service (GNOME Keyring, KWallet).\nWithout one the app will say so and refuse rather than pretend to encrypt.\n\n## Verify your download\n\nCode signed — Windows: **yes**, macOS: **no**.\n\nAn unsigned Windows build raises a SmartScreen \"unknown publisher\" warning. An\nunsigned macOS build is refused by Gatekeeper outright and can only be opened with\nright-click → Open. In either case the hash below is the only way to confirm the file\nis the one built here.\n\n```\ne30a197bd8193c1db4645faa50e9ea252b29987db0bfb1153c39abd2f9998607  CostLike-0.7.0-arm64.AppImage\n43f2e9e41561f322d6351b7be21f46e6c0eabe0b6e3e0f0510e61215a4b67c12  CostLike-0.7.0-arm64.deb\naadb68e10c6f9b8a7578d49204d638541fe478c98cea40e1fed94f9b1fccbcf3  CostLike-0.7.0-amd64.deb\n4f5cee652786d9c61c262c7446e69f8e26b24e873b2f723c69baf4486785090f  CostLike-0.7.0-x86_64.AppImage\na8c51eea0b960e09c1b44b00f9942f1791a8ce317c41f1dfd75f0f658a882718  CostLike-0.7.0-arm64.dmg\n182b08e103b9c6e5804f673975a876e40b9f92c26f2bae1f37e60ad99467dc75  CostLike-0.7.0-arm64.zip\n0187d20ea09f4033edceab7dcfb4c260176a4f7f50ee34f0a6d9406ad35368bb  CostLike-0.7.0-x64.dmg\n3ec51ffd40e9d1b0c02f95d939ea9188893c8869627a025d9d6852d19c6ac34b  CostLike-0.7.0-x64.zip\nabcfb15893e96c90c5b146e2e4db097e21521a77076b07c78c3b0e6aa04c5ebe *CostLike-0.7.0-arm64-portable.exe\ne6e858f85ec5a074fc3cf7c1e255f3885be9db057e75845ec07029f01f5c7815 *CostLike-0.7.0-arm64-setup.exe\nd1de7604b2ce5aa159bb60b755a09786a1a62870aecb852ece5c356fa1b4a609 *CostLike-0.7.0-x64-portable.exe\nf74d95065e59300870eb3761bf65aa69ec370d130dc923a1aa342f7c8e4ff150 *CostLike-0.7.0-x64-setup.exe\n```\n\n```bash\n# macOS / Linux\nshasum -a 256 CostLike-*\n```\n```powershell\n# Windows\nGet-FileHash .\\CostLike-*-setup.exe -Algorithm SHA256\n```\n\n## Upgrading\n\nInstall over the top; your local database is untouched. Uninstalling also leaves it in\nplace, because the cached cost history cost real money to build.\n",
+   "assets": [
+    {
+     "id": 961358830,
+     "name": "CostLike-0.7.0-amd64.deb",
+     "size": 139439488,
+     "digest": "sha256:aadb68e10c6f9b8a7578d49204d638541fe478c98cea40e1fed94f9b1fccbcf3",
+     "state": "uploaded"
+    },
+    {
+     "id": 961358831,
+     "name": "CostLike-0.7.0-arm64.deb",
+     "size": 128632444,
+     "digest": "sha256:43f2e9e41561f322d6351b7be21f46e6c0eabe0b6e3e0f0510e61215a4b67c12",
+     "state": "uploaded"
+    },
+    {
+     "id": 961358832,
+     "name": "CostLike-0.7.0-arm64.AppImage",
+     "size": 126201107,
+     "digest": "sha256:e30a197bd8193c1db4645faa50e9ea252b29987db0bfb1153c39abd2f9998607",
+     "state": "uploaded"
+    },
+    {
+     "id": 961358835,
+     "name": "CostLike-0.7.0-arm64-setup.exe",
+     "size": 102715280,
+     "digest": "sha256:e6e858f85ec5a074fc3cf7c1e255f3885be9db057e75845ec07029f01f5c7815",
+     "state": "uploaded"
+    },
+    {
+     "id": 961358836,
+     "name": "CostLike-0.7.0-arm64-portable.exe",
+     "size": 102455856,
+     "digest": "sha256:abcfb15893e96c90c5b146e2e4db097e21521a77076b07c78c3b0e6aa04c5ebe",
+     "state": "uploaded"
+    },
+    {
+     "id": 961364098,
+     "name": "CostLike-0.7.0-arm64.dmg",
+     "size": 147685505,
+     "digest": "sha256:a8c51eea0b960e09c1b44b00f9942f1791a8ce317c41f1dfd75f0f658a882718",
+     "state": "uploaded"
+    },
+    {
+     "id": 961365125,
+     "name": "CostLike-0.7.0-arm64.zip",
+     "size": 162565288,
+     "digest": "sha256:182b08e103b9c6e5804f673975a876e40b9f92c26f2bae1f37e60ad99467dc75",
+     "state": "uploaded"
+    },
+    {
+     "id": 961366001,
+     "name": "CostLike-0.7.0-x64-portable.exe",
+     "size": 110425712,
+     "digest": "sha256:d1de7604b2ce5aa159bb60b755a09786a1a62870aecb852ece5c356fa1b4a609",
+     "state": "uploaded"
+    },
+    {
+     "id": 961366243,
+     "name": "CostLike-0.7.0-x64-setup.exe",
+     "size": 110685600,
+     "digest": "sha256:f74d95065e59300870eb3761bf65aa69ec370d130dc923a1aa342f7c8e4ff150",
+     "state": "uploaded"
+    },
+    {
+     "id": 961368235,
+     "name": "CostLike-0.7.0-x64.dmg",
+     "size": 150207605,
+     "digest": "sha256:0187d20ea09f4033edceab7dcfb4c260176a4f7f50ee34f0a6d9406ad35368bb",
+     "state": "uploaded"
+    },
+    {
+     "id": 961369971,
+     "name": "CostLike-0.7.0-x64.zip",
+     "size": 166061377,
+     "digest": "sha256:3ec51ffd40e9d1b0c02f95d939ea9188893c8869627a025d9d6852d19c6ac34b",
+     "state": "uploaded"
+    },
+    {
+     "id": 961372021,
+     "name": "CostLike-0.7.0-x86_64.AppImage",
+     "size": 137905841,
+     "digest": "sha256:4f5cee652786d9c61c262c7446e69f8e26b24e873b2f723c69baf4486785090f",
+     "state": "uploaded"
+    },
+    {
+     "id": 961372267,
+     "name": "SHA256SUMS.txt",
+     "size": 1125,
+     "digest": "sha256:3ac2bc139962b5e52ce88de8681a558d621980171b556d5c67627b311508f477",
+     "state": "uploaded"
+    }
+   ]
   }
  ]
 }
