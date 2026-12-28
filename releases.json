@@ -1,1 +1,115 @@
-{"format":1,"latest":null,"releases":[]}
+{
+ "format": 1,
+ "latest": "v0.12.0",
+ "releases": [
+  {
+   "id": 501572158,
+   "tag_name": "v0.12.0",
+   "name": "CostLike v0.12.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-27T20:06:21Z",
+   "body": "## What's new\n\nA home page for every cloud, alerts that check themselves, a new look, and a review of the\nwhole app: every page, every provider, and the code that decides when to spend your money.\n\n**Update to keep signing in.** The licensing service has moved. Earlier versions can no longer sign\nin or read a new licence; this one can. Your connections and history are untouched.\n\n### New\n\n- **Home shows every connection on one page.** For each cloud: this month so far, the same days\n  of last month, a bar for each day, what costs most, and where the month is heading. Each\n  stays in its own currency and nothing is added up across clouds. Opening it is free: AWS and\n  Google Cloud show what is cached, with the price on the button that reads more.\n- **A new logo.** The square C from costlike.com replaces the owl in the app, on the taskbar and\n  on the installer.\n- **A monthly limit for each cloud.** Set it on Home and watch it fill, next to a mark for how\n  much of the month has passed. Reaching it also notifies you.\n- **Alerts check themselves.** While CostLike is open it checks your rules every hour. This never\n  spends money: rules about AWS and Google Cloud use what you last fetched. Turn it off on the\n  Alerts page.\n- **Alerts for every cloud.** A rule can watch Azure, Google Cloud, Hetzner or GitHub, in that\n  cloud's currency, and a new one tells you when a cloud costs a chosen percentage more than the\n  same days of last month. A spend rule speaks once a month, and again only if it gets worse.\n- **Azure and Google Cloud compare this month with last month,** with the run rate for the whole\n  month and your limit beside it.\n- **Claude can read every cloud,** not only AWS: how the month stands, and what each one costs.\n- **A new look.** Larger, clearer text, more room, softer cards and quieter menus, in both themes.\n\n- **CostLike in a browser, for AWS and Hetzner.** Open app.costlike.com, with nothing to install.\n  Your keys, costs and settings are kept in that browser only, encrypted, and a passphrase can\n  lock them. The page talks to AWS and Hetzner directly: nothing is stored on our servers. It\n  has the same pages as the desktop app, apart from detailed billing, the Claude connection and\n  AWS profiles, which need a program on your computer. Settings, This Browser has the backup,\n  the restore and the button that deletes everything.\n\n### Fixed — things that cost you money\n\n- **The same question asked twice at once was paid for twice.** Two widgets, or a page and\n  Claude, asking AWS the same thing at the same moment now share one $0.01 request.\n- **An organisation's payer and its member accounts were both paid for.** The payer's answer\n  already contains its members, so with both selected a member is now read only when the payer\n  did not answer. That holds for cost reports, forecasts, resource costs and commitments.\n- **Requests that were made but not recorded, and recorded but never made.** A per-resource\n  cost could take five $0.01 requests and be logged as one. A request that never left your\n  computer (an expired sign-in, for example) could be logged as a cent. API Spend now counts\n  what was really sent.\n- **Your monthly spend ceiling could be passed, or vanish.** Several requests at once could each\n  see room for themselves; emptying the box removed the limit without saying so. Both are fixed.\n  BigQuery queries now count at their highest possible price before they run, and once the\n  ceiling is reached, what is already cached stays readable.\n- **Google Cloud's Refresh ran a paid query without showing its price first,** and a slow query\n  could be billed and its answer thrown away.\n- **Detailed billing downloaded files again after an interrupted sync.** It now carries on from\n  the files it already has.\n- **The \"resource-level cost\" permission check cost $0.01 and could never succeed.**\n- **Smaller repeats:** opening the savings page read EC2 rightsizing again, switching dashboards\n  within a second or two of a refresh also paid for the second one, and the licence check could\n  measure the same month twice.\n\n### Fixed — figures that were wrong\n\n- **An old month-to-date figure could stay on screen as if it were current.** Expired answers are\n  now fetched again when you ask, and labelled with their age when you do not.\n- **A payer and its member counted twice in totals.** The member now reads \"included in\" the payer.\n- **`$0.00` where nothing had been read.** Data that is not cached shows `—`, and a total that\n  covers only some of your accounts says so beside the number, on every page and to Claude.\n- **Savings Plans coverage looked at the first 20 days only.** Longer windows are read in full,\n  once, for $0.01 an account the next time you fetch. Utilization and coverage over several days\n  or accounts are weighted by size, not averaged.\n- **Forecasts for the rest of the month included days already spent.**\n- **Reports on part of a month** could show the whole month's figure.\n- **The same saving was listed twice** when two AWS sources recommended it.\n- **Bill:** the \"hide under\" filter also hid credits, and Refresh showed the stored answer again.\n- **Azure:** only the first page of a long answer was read, and a throttled read now shows the\n  last figures and says so. On Azure and Google Cloud, \"last 7 days\" was 8 days, and mixed\n  currencies could be added together.\n- **Resources:** clusters past the first 100 ECS services were missing. DocumentDB and Neptune\n  appeared under RDS. Resources that were starting, stopping or changing showed as costing\n  nothing. Fargate Spot, OpenSearch master nodes, EKS extended support and log storage outside\n  us-east-1 are now priced properly, and one failed price list no longer hides prices for a week.\n- **Dashboards and movers** worked from rows already folded into \"Other\", and services that had\n  stopped completely were left out of the biggest movers. Usage quantities were shown in dollars.\n- **Explorer** titles and CSV files described the controls on screen, not the answer below them.\n- **Virtual tags on GitHub** were wrong for ranges shorter than a month, and could freeze a month\n  before it was complete.\n- **Hetzner's price estimator** showed €0.00 for something it had no price for.\n- **Detailed billing** counted a month as available when only part of it had been synced, and\n  counted a payer's and a member's exports together.\n\n### Fixed — everything else\n\n- **Pages follow the account switcher,** and a slow answer for the previous selection is dropped\n  instead of replacing the new one.\n- **Your text is kept.** Updating a saved report erased its description and folder, saving a\n  dashboard erased notes, and saving a licence with the key box empty erased the stored key.\n- **Deleting asks first,** including Hetzner snapshots and invoices, which cannot be recovered.\n- **A refused credential replacement puts everything back** as it was.\n- **Alerts** for warranties and renewals can be saved, and an alert that could not check an\n  account names it.\n- **Claude Desktop on Windows could not use CostLike at all.** The connection closed as soon as\n  it opened, so Claude showed the server as failed. It now stays open and answers.\n- **Claude Desktop** no longer hears \"none\" or `$0.00` for data that is not cached, and works with\n  the portable and AppImage builds.\n- **The tab menu was cut off** at the edge of the tab strip, and tab titles lost their last letter.\n- **The update banner's What's new is readable.** It showed raw Markdown and the download page's\n  file table; it now shows formatted text, and only what changed. Links in the notes open in your\n  browser; nothing in them can run as code in the app.\n\n### Added\n\n- **Ctrl+K goes anywhere** — type part of a page or saved report's name and press Enter.\n- **Rolling reports.** Save \"last 30 days\" as a moving window instead of fixed dates.\n- **Overview compares this month with the same days of last month.**\n- **Daily charts for Azure and Google Cloud.**\n- **CSV export** for Azure, Google Cloud, GitHub, Hetzner's run rate, assets and licences.\n- **Back up the database** from Settings → Cache & Diagnostics. Stored credentials in the copy only\n  open on this computer, and attachments and synced billing files are not in it.\n- **Rename and duplicate dashboards,** and give widgets their own titles.\n- **Filter chips in Cost Explorer,** filters for done and snoozed recommendations, a card for\n  utilization and coverage budgets, and last month's spend beside each cost category.\n\n### Changed\n\n- **Every button that spends money shows its price,** worst case, in the same form everywhere.\n- **Date ranges name the last day they include,** not the day after.\n- **Dialogs, menus and tables work from the keyboard** and with a screen reader. Escape closes\n  every dialog and Tab stays inside it.\n- **Assets list what you bought once separately from what you pay every year.**\n- **The first-run screen lists every provider** you can connect.\n- **SageMaker endpoints are read as they are running now,** which needs one more free, read-only\n  permission: `sagemaker:DescribeEndpoint`. If you created CostLike's role with CloudFormation,\n  update the stack with the new template; if you use the policy, add the action.\n\n### Security\n\n- **Logs hide more:** GitHub tokens, the licence credential, and AWS secret keys containing symbols.\n- **Credentials nothing uses any more are deleted** from the encrypted store at startup.\n- **The app's window is refused every web permission** except copying to the clipboard, and the\n  installed app now applies its content security policy.\n\n## Downloads\n\n| platform | file |\n|---|---|\n| Windows (Intel/AMD) | `CostLike-*-x64-setup.exe`, or `*-x64-portable.exe` to run without installing |\n| Windows (ARM) | `CostLike-*-arm64-setup.exe`, or `*-arm64-portable.exe` |\n| macOS (Apple Silicon) | `CostLike-*-arm64.dmg` |\n| macOS (Intel) | `CostLike-*-x64.dmg` |\n| Browser | nothing to download: open app.costlike.com (`*-browser.json.gz` is what it serves) |\n| Linux (x86-64) | `CostLike-*-x86_64.AppImage`, or `*-amd64.deb` |\n| Linux (ARM64) | `CostLike-*-arm64.AppImage`, or `*-arm64.deb` |\n\nPick the architecture your machine actually has — these are separate builds rather\nthan universal binaries, because the app compiles its main process to CPU-specific\nbytecode.\n\nNot built in this run: **none**\n\nTo use the **portable** Windows build or the **AppImage** with Claude Desktop, keep\nthe file in one place: Claude Desktop starts that exact file. After moving or\nrenaming it, connect again from Integrations → MCP Server.\n\nOn Linux, storing cloud credentials needs a secret service (GNOME Keyring, KWallet).\nWithout one the app will say so and refuse rather than pretend to encrypt.\n\n## Verify your download\n\nCode signed — Windows: **yes**, macOS: **yes, notarized**.\n\nAn unsigned Windows build raises a SmartScreen \"unknown publisher\" warning. An\nunsigned macOS build is refused by Gatekeeper outright and can only be opened with\nright-click → Open. In either case the hash below is the only way to confirm the file\nis the one built here.\n\n```\n9e4b52f0e6a84c7427ae303aa7c82e884748d551e4b4a09879405c773a9d53e8  CostLike-0.12.0-browser.json.gz\n8107bd5118a772a18058cb9f9bfa67a84e24abc43992ea89a1b781827ab897a4  CostLike-0.12.0-arm64.AppImage\n82d8c52d3cb0261ce12239d11d3494982a0012f1c4861131871da26f88fa6a29  CostLike-0.12.0-arm64.deb\nb74bff2699ff4bab0548751f5410285d5370187c0d52a238ce57c5031b6ec1dd  CostLike-0.12.0-amd64.deb\ndc31194e88b1ae26bf37bfd6972010ac38a411ca174c1f5a1ef8eda714e9a4af  CostLike-0.12.0-x86_64.AppImage\n6f364969f19edb9f66a26705d01b4378d7b101d01ca86e9aab240d4d0e2638fc  CostLike-0.12.0-arm64.dmg\n5fffcbf3c197b413de9bef3596900112837a034205d9c3b0febb880ebe07e6b2  CostLike-0.12.0-arm64.zip\n40e1b79386911ba8a59e3f151f4c4c69cbd5a6427d2519716be2c957acd27952  CostLike-0.12.0-x64.dmg\n9e40a0fdba125a981d7843df99da095830054d56309faefdcabe8d35b811d0a4  CostLike-0.12.0-x64.zip\n33361ae87adb16b71bf897e52eec12687b55b8023ada594f6ecbc174ecdcf4d0 *CostLike-0.12.0-arm64-portable.exe\nab1a96649da9807dd3b34af7dd04d7e8f15dd7855d9f00235e8da2eab1ed7953 *CostLike-0.12.0-arm64-setup.exe\n877bc213ef08256ac403d161d05eca3d849fe0aa60bdbd720fb9d0bebf2ec7aa *CostLike-0.12.0-x64-portable.exe\n7a40ca49f8f3b65ad31ccfdd9c2c28a69b46712cd57b58e4a9cedf2773dd5eb0 *CostLike-0.12.0-x64-setup.exe\n```\n\n```bash\n# macOS / Linux\nshasum -a 256 CostLike-*\n```\n```powershell\n# Windows\nGet-FileHash .\\CostLike-*-setup.exe -Algorithm SHA256\n```\n\n## Upgrading\n\nInstall over the top; your local database is untouched. Uninstalling also leaves it in\nplace, because the cached cost history cost real money to build.\n",
+   "assets": [
+    {
+     "id": 961305933,
+     "name": "CostLike-0.12.0-amd64.deb",
+     "size": 141491848,
+     "digest": "sha256:b74bff2699ff4bab0548751f5410285d5370187c0d52a238ce57c5031b6ec1dd",
+     "state": "uploaded"
+    },
+    {
+     "id": 961305942,
+     "name": "CostLike-0.12.0-arm64-portable.exe",
+     "size": 109559416,
+     "digest": "sha256:33361ae87adb16b71bf897e52eec12687b55b8023ada594f6ecbc174ecdcf4d0",
+     "state": "uploaded"
+    },
+    {
+     "id": 961305935,
+     "name": "CostLike-0.12.0-arm64-setup.exe",
+     "size": 109792864,
+     "digest": "sha256:ab1a96649da9807dd3b34af7dd04d7e8f15dd7855d9f00235e8da2eab1ed7953",
+     "state": "uploaded"
+    },
+    {
+     "id": 961305934,
+     "name": "CostLike-0.12.0-arm64.AppImage",
+     "size": 131362418,
+     "digest": "sha256:8107bd5118a772a18058cb9f9bfa67a84e24abc43992ea89a1b781827ab897a4",
+     "state": "uploaded"
+    },
+    {
+     "id": 961305936,
+     "name": "CostLike-0.12.0-arm64.deb",
+     "size": 131488796,
+     "digest": "sha256:82d8c52d3cb0261ce12239d11d3494982a0012f1c4861131871da26f88fa6a29",
+     "state": "uploaded"
+    },
+    {
+     "id": 961307812,
+     "name": "CostLike-0.12.0-arm64.dmg",
+     "size": 152773844,
+     "digest": "sha256:6f364969f19edb9f66a26705d01b4378d7b101d01ca86e9aab240d4d0e2638fc",
+     "state": "uploaded"
+    },
+    {
+     "id": 961309615,
+     "name": "CostLike-0.12.0-arm64.zip",
+     "size": 168830531,
+     "digest": "sha256:5fffcbf3c197b413de9bef3596900112837a034205d9c3b0febb880ebe07e6b2",
+     "state": "uploaded"
+    },
+    {
+     "id": 961310541,
+     "name": "CostLike-0.12.0-browser.json.gz",
+     "size": 3475011,
+     "digest": "sha256:9e4b52f0e6a84c7427ae303aa7c82e884748d551e4b4a09879405c773a9d53e8",
+     "state": "uploaded"
+    },
+    {
+     "id": 961310604,
+     "name": "CostLike-0.12.0-x64-portable.exe",
+     "size": 116343936,
+     "digest": "sha256:877bc213ef08256ac403d161d05eca3d849fe0aa60bdbd720fb9d0bebf2ec7aa",
+     "state": "uploaded"
+    },
+    {
+     "id": 961311021,
+     "name": "CostLike-0.12.0-x64-setup.exe",
+     "size": 116577872,
+     "digest": "sha256:7a40ca49f8f3b65ad31ccfdd9c2c28a69b46712cd57b58e4a9cedf2773dd5eb0",
+     "state": "uploaded"
+    },
+    {
+     "id": 961312382,
+     "name": "CostLike-0.12.0-x64.dmg",
+     "size": 157049882,
+     "digest": "sha256:40e1b79386911ba8a59e3f151f4c4c69cbd5a6427d2519716be2c957acd27952",
+     "state": "uploaded"
+    },
+    {
+     "id": 961313153,
+     "name": "CostLike-0.12.0-x64.zip",
+     "size": 174419991,
+     "digest": "sha256:9e40a0fdba125a981d7843df99da095830054d56309faefdcabe8d35b811d0a4",
+     "state": "uploaded"
+    },
+    {
+     "id": 961313157,
+     "name": "CostLike-0.12.0-x86_64.AppImage",
+     "size": 142125032,
+     "digest": "sha256:dc31194e88b1ae26bf37bfd6972010ac38a411ca174c1f5a1ef8eda714e9a4af",
+     "state": "uploaded"
+    },
+    {
+     "id": 961313914,
+     "name": "SHA256SUMS.txt",
+     "size": 1235,
+     "digest": "sha256:a251825a63f105a4b72b67b0d7b3166cf5ceebc7268e1b6ffefdff10781c504a",
+     "state": "uploaded"
+    }
+   ]
+  }
+ ]
+}
