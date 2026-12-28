@@ -1,0 +1,35 @@
+# Keeps releases.json in step with the releases of this repository (see .github/index.mjs).
+name: Release list
+
+on:
+  release:
+    types: [published, unpublished, edited, deleted, released, prereleased]
+  workflow_dispatch:
+
+permissions:
+  contents: write # to commit releases.json
+
+concurrency:
+  group: release-list
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Write releases.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node .github/index.mjs
+      - name: Commit it if it changed
+        run: |
+          git add releases.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm 'Update the release list'
+          git push -q
