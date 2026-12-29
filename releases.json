@@ -1,7 +1,116 @@
 {
  "format": 1,
- "latest": "v0.12.0",
+ "latest": "v0.13.0",
  "releases": [
+  {
+   "id": 501695742,
+   "tag_name": "v0.13.0",
+   "name": "CostLike v0.13.0",
+   "draft": false,
+   "prerelease": false,
+   "published_at": "2026-12-29T01:06:57Z",
+   "body": "## What's new\n\n### Fixed\n\n- **Signing in with AWS SSO works again.** AWS moved its sign-in page to a new address of its own\n  (`signin.aws`). CostLike did not recognise it and stopped with \"a sign-in page that is not on an\n  AWS domain\". It now knows the new addresses, and still opens nothing that is not AWS's.\n- **The first page offers the AWS sign-in too.** Connecting a profile there whose SSO session had\n  expired only said so. It now shows the sign-in button, as Settings, Accounts does.\n- **The Cost Explorer table is readable when you scroll it sideways.** On every other row the\n  numbers showed through the service name.\n- **Services keep their own colours when you change the dates.** After a few changes, some of the\n  biggest services were drawn in the grey that belongs to \"Other\".\n\n### Changed\n\n- **An anomaly is announced once.** The alert for AWS's anomalies repeated the same one every day\n  until it was a month old.\n- **The price of refreshing a dashboard is counted by question.** Widgets that ask the same thing\n  share one request, and the button now says so instead of adding them up.\n- **Cost Explorer's small charts open on \"Own scale\",** so you can read the shape of a small\n  service straight away. \"Same scale\" is still one click away.\n\n### Added\n\n- **Waste: things you pay for and do not use.** A new page under Savings looks through every region\n  of your AWS accounts for disks attached to nothing, disks of stopped servers, unused Elastic IPs,\n  old snapshots, load balancers with no targets, gp2 disks that would be cheaper as gp3, and logs\n  that never expire, and says what each costs a month. Checking is free and nothing is changed. It\n  needs a few more read permissions: Settings, Accounts shows which and gives you the policy.\n- **Anomalies on every cloud, found by CostLike itself.** Azure, Google Cloud, GitHub, OpenAI\n  and Anthropic have an Anomalies page now, and AWS's has a second source that needs no monitor. Each service's day is\n  compared with its last four weeks, on your computer, from costs already read, so it is free. Weekly\n  jobs and monthly charges are left out. A new alert rule, \"A service costs more than usual\", tells\n  you once about each.\n- **Alerts and a weekly summary in Slack, Teams or email.** Under Integrations, add a channel and\n  choose what it gets. Messages go straight from your computer to that service, not through our\n  servers. The summary has each cloud's month, what costs more than usual and how many alerts there\n  were.\n- **CostLike can keep running when you close the window,** so alerts and summaries still go out, and\n  can start when you sign in. Both are off until you turn them on.\n- **AWS can be read by itself, if you choose.** Once a day, or before each weekly summary, with\n  what it usually costs written beside it. It is off unless you turn it on.\n- **OpenAI and Anthropic.** Connect an organization with an admin key and see what it was billed:\n  each day, by model, by line item and by project or workspace, this month against last, with the\n  list price beside it and a CSV export. They also appear on Home, in alerts and monthly limits, in\n  virtual tags and to Claude through the MCP server. CostLike only reads costs with the key.\n  Reading them uses no tokens. This is in the desktop app only. Like every other connection, what\n  they billed counts towards your plan's spend limit.\n- **Azure has Forecast, Budgets and Savings.** See what Azure expects this month or the next year to\n  cost, how each budget stands, and what Azure Advisor says could cost less. All free, with the roles\n  your connection already has.\n- **Google Cloud has Budgets and Savings.** Budgets shows each limit, and the spend for budgets on the\n  whole billing account once you have read the month. Savings lists what Google's Recommender suggests,\n  project by project, and says which projects it has not checked. Savings needs one more role,\n  `roles/recommender.viewer`, and both need their API enabled. Settings, Accounts shows the commands.\n- **Ready-made dashboards and widgets.** New dashboard offers three to start from: Overview, Where\n  the money goes, and Limits and savings. Add widget has 18 to choose from, such as spend this\n  month, biggest services, cost by region and what changed. None of them needs a saved report, and\n  each follows the accounts you have selected.\n- **Share a dashboard or a report as a file.** Save it, send it, and a colleague opens it in their own\n  CostLike, where it shows their accounts. The file holds the questions and the layout, and no costs,\n  keys or connections. A filter that names an account number goes along, and CostLike says so.\n- **Refresh one widget.** Every widget that reads from AWS has its own refresh button, with the price\n  on it when it costs something. Before, only the whole page could be refreshed.\n- **Open your AWS files from the app.** Where CostLike lists the profiles in `~/.aws/config` and\n  `~/.aws/credentials`, click a file's name to open it in Notepad (TextEdit on a Mac) or VS Code.\n\n## Downloads\n\n| platform | file |\n|---|---|\n| Windows (Intel/AMD) | `CostLike-*-x64-setup.exe`, or `*-x64-portable.exe` to run without installing |\n| Windows (ARM) | `CostLike-*-arm64-setup.exe`, or `*-arm64-portable.exe` |\n| macOS (Apple Silicon) | `CostLike-*-arm64.dmg` |\n| macOS (Intel) | `CostLike-*-x64.dmg` |\n| Browser | nothing to download: open app.costlike.com (`*-browser.json.gz` is what it serves) |\n| Linux (x86-64) | `CostLike-*-x86_64.AppImage`, or `*-amd64.deb` |\n| Linux (ARM64) | `CostLike-*-arm64.AppImage`, or `*-arm64.deb` |\n\nPick the architecture your machine actually has — these are separate builds rather\nthan universal binaries, because the app compiles its main process to CPU-specific\nbytecode.\n\nNot built in this run: **none**\n\nTo use the **portable** Windows build or the **AppImage** with Claude Desktop, keep\nthe file in one place: Claude Desktop starts that exact file. After moving or\nrenaming it, connect again from Integrations → MCP Server.\n\nOn Linux, storing cloud credentials needs a secret service (GNOME Keyring, KWallet).\nWithout one the app will say so and refuse rather than pretend to encrypt.\n\n## Verify your download\n\nCode signed — Windows: **yes**, macOS: **yes, notarized**.\n\nAn unsigned Windows build raises a SmartScreen \"unknown publisher\" warning. An\nunsigned macOS build is refused by Gatekeeper outright and can only be opened with\nright-click → Open. In either case the hash below is the only way to confirm the file\nis the one built here.\n\n```\n8c4d2f32461d7223745335b306be73eb03a4f8b606eeb07476fc8f067620813d  CostLike-0.13.0-browser.json.gz\n828e14e7ce574bd92b31a91daea36a7b73c74715826e576fae665eb3969df195  CostLike-0.13.0-arm64.AppImage\n5be4d89021257e4203cc3b23334758f1f96f4464ee14c2462eacabdc5b0a1dc5  CostLike-0.13.0-arm64.deb\nbbbe286023e7545cef63870a9f6bbeb4c3843861e7d8ae796f3792dfec43ad8d  CostLike-0.13.0-amd64.deb\nb233ea29cbac543551cd2cbd5ca48dbce2c17f000525c180f679255a819b8d01  CostLike-0.13.0-x86_64.AppImage\n9d9bf0a51d3d8b690ccec300e891846afc3ed1a8e832fc9033988c5676516116  CostLike-0.13.0-arm64.dmg\ne142209b10254e227e22e9358d0dd59620b7eeb595d2b3cd5a5877f11d963950  CostLike-0.13.0-arm64.zip\n87c956d28fa88686fa6a1c125cd813da287dbade674fd7d6eccec5d2d79a17c4  CostLike-0.13.0-x64.dmg\nc1c3a5d3e959a8392139271d399008d812eb49af2c6ba68635eb3547ba938ab5  CostLike-0.13.0-x64.zip\nb504195bee31daf31afc5358f9c69d92d4d2aa01f87c798b678c77144d24a219 *CostLike-0.13.0-arm64-portable.exe\n51054874e23c570f4aa7b54cf1fb980ccc37b230afd6a0b79005efcb2e5a9e25 *CostLike-0.13.0-arm64-setup.exe\nc9dfcb2b7b0f3893f896472ed28bf5a394b507005e0337d3dffafa4a80d57c78 *CostLike-0.13.0-x64-portable.exe\nc9ef9f616573e40d704d5ac48dfd73b7c98529b99fa069cbd10ad8ab7221e834 *CostLike-0.13.0-x64-setup.exe\n```\n\n```bash\n# macOS / Linux\nshasum -a 256 CostLike-*\n```\n```powershell\n# Windows\nGet-FileHash .\\CostLike-*-setup.exe -Algorithm SHA256\n```\n\n## Upgrading\n\nInstall over the top; your local database is untouched. Uninstalling also leaves it in\nplace, because the cached cost history cost real money to build.\n",
+   "assets": [
+    {
+     "id": 961916479,
+     "name": "CostLike-0.13.0-amd64.deb",
+     "size": 141702040,
+     "digest": "sha256:bbbe286023e7545cef63870a9f6bbeb4c3843861e7d8ae796f3792dfec43ad8d",
+     "state": "uploaded"
+    },
+    {
+     "id": 961916477,
+     "name": "CostLike-0.13.0-arm64-portable.exe",
+     "size": 109793152,
+     "digest": "sha256:b504195bee31daf31afc5358f9c69d92d4d2aa01f87c798b678c77144d24a219",
+     "state": "uploaded"
+    },
+    {
+     "id": 961916478,
+     "name": "CostLike-0.13.0-arm64-setup.exe",
+     "size": 110026640,
+     "digest": "sha256:51054874e23c570f4aa7b54cf1fb980ccc37b230afd6a0b79005efcb2e5a9e25",
+     "state": "uploaded"
+    },
+    {
+     "id": 961916475,
+     "name": "CostLike-0.13.0-arm64.AppImage",
+     "size": 131546690,
+     "digest": "sha256:828e14e7ce574bd92b31a91daea36a7b73c74715826e576fae665eb3969df195",
+     "state": "uploaded"
+    },
+    {
+     "id": 961916472,
+     "name": "CostLike-0.13.0-arm64.deb",
+     "size": 131701872,
+     "digest": "sha256:5be4d89021257e4203cc3b23334758f1f96f4464ee14c2462eacabdc5b0a1dc5",
+     "state": "uploaded"
+    },
+    {
+     "id": 961916917,
+     "name": "CostLike-0.13.0-arm64.dmg",
+     "size": 153207160,
+     "digest": "sha256:9d9bf0a51d3d8b690ccec300e891846afc3ed1a8e832fc9033988c5676516116",
+     "state": "uploaded"
+    },
+    {
+     "id": 961917682,
+     "name": "CostLike-0.13.0-arm64.zip",
+     "size": 169299373,
+     "digest": "sha256:e142209b10254e227e22e9358d0dd59620b7eeb595d2b3cd5a5877f11d963950",
+     "state": "uploaded"
+    },
+    {
+     "id": 961917770,
+     "name": "CostLike-0.13.0-browser.json.gz",
+     "size": 3981838,
+     "digest": "sha256:8c4d2f32461d7223745335b306be73eb03a4f8b606eeb07476fc8f067620813d",
+     "state": "uploaded"
+    },
+    {
+     "id": 961917856,
+     "name": "CostLike-0.13.0-x64-portable.exe",
+     "size": 116568904,
+     "digest": "sha256:c9dfcb2b7b0f3893f896472ed28bf5a394b507005e0337d3dffafa4a80d57c78",
+     "state": "uploaded"
+    },
+    {
+     "id": 961917891,
+     "name": "CostLike-0.13.0-x64-setup.exe",
+     "size": 116802848,
+     "digest": "sha256:c9ef9f616573e40d704d5ac48dfd73b7c98529b99fa069cbd10ad8ab7221e834",
+     "state": "uploaded"
+    },
+    {
+     "id": 961918237,
+     "name": "CostLike-0.13.0-x64.dmg",
+     "size": 157684195,
+     "digest": "sha256:87c956d28fa88686fa6a1c125cd813da287dbade674fd7d6eccec5d2d79a17c4",
+     "state": "uploaded"
+    },
+    {
+     "id": 961918245,
+     "name": "CostLike-0.13.0-x64.zip",
+     "size": 174888519,
+     "digest": "sha256:c1c3a5d3e959a8392139271d399008d812eb49af2c6ba68635eb3547ba938ab5",
+     "state": "uploaded"
+    },
+    {
+     "id": 961918369,
+     "name": "CostLike-0.13.0-x86_64.AppImage",
+     "size": 142313892,
+     "digest": "sha256:b233ea29cbac543551cd2cbd5ca48dbce2c17f000525c180f679255a819b8d01",
+     "state": "uploaded"
+    },
+    {
+     "id": 961918380,
+     "name": "SHA256SUMS.txt",
+     "size": 1235,
+     "digest": "sha256:d8b7405095439c4ed727a6eb1a0516cf317eccecf43c5dafebd75b7e78b66ee0",
+     "state": "uploaded"
+    }
+   ]
+  },
   {
    "id": 501572158,
    "tag_name": "v0.12.0",
